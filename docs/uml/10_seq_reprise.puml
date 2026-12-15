@@ -1,0 +1,28 @@
+@startuml 10_seq_reprise
+' Sequence : reprise apres redemarrage de l'Arduino - dossier L2, Figure 10, partie 7.6
+title Reprise après redémarrage de l'Arduino (3 postes)
+
+participant "Client Swing" as C
+participant "Serveur Java" as S
+database "MySQL" as M
+participant "Arduino" as A
+participant "Agent PC 03" as G
+
+A -> S : HELLO
+S -> M : SELECT postes, sessions EN_COURS
+S --> A : WELCOME
+
+loop pour chaque poste (x 3)
+  S -> A : CONFIG#30#03#192.168.1.13#6000
+  A --> S : ACK#30
+end
+
+note over S : reste = date_fin_prevue - maintenant = 1520 s
+S -> A : START#33#03#42#1520
+A --> S : ACK#33
+A -> G : ETAT#03#1510
+G --> A : ETAT#03#UNLOCKED
+A -> S : AGENT#03#UNLOCKED
+S -> M : UPDATE poste OCCUPE
+S -> C : EVT#POSTE#03#OCCUPE#42
+@enduml

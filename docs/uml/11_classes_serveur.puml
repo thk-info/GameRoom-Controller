@@ -1,0 +1,81 @@
+@startuml 11_classes_serveur
+' Diagramme de classes du serveur Java - dossier L2, Figure 11, partie 9.1
+title Classes principales du Serveur métier Java
+
+skinparam classAttributeIconSize 0
+
+interface Authentificateur {
+  +authentifier(id : String, mdp : String) : Employe
+}
+
+interface DiffuseurEvenements {
+  +ajouterClient(c : ClientHandler)
+  +retirerClient(c : ClientHandler)
+  +diffuser(evt : String)
+}
+
+class GameRoomServer {
+  -ecouteClients : ServerSocket
+  -ecouteArduino : ServerSocket
+  +main(args : String[])
+  +demarrer()
+}
+
+class ClientHandler extends Thread {
+  -employe : Employe
+  +run()
+  -traiterRequete(ligne : String)
+  +envoyer(ligne : String)
+}
+
+class SessionManager {
+  +demarrer(poste : int, duree : int, nom : String)
+  +prolonger(session : int, ajout : int)
+  +arreter(session : int)
+  +finDuTemps(poste : int, session : int)
+  +reprise()
+}
+
+class ArduinoLink extends Thread {
+  -prochainReq : int
+  +run()
+  +commande(texte : String) : Reponse
+  +attendreDone(req : int)
+  +envoyerConfig()
+}
+
+class GameRoomDatabaseManager {
+  +authentifier(id : String, mdp : String) : Employe
+  +creerSession(...) : int
+  +passerEnCours(session : int)
+  +terminer(session : int, motif : String)
+  +journaliser(type : String, ...)
+}
+
+class Employe
+class Poste
+class Session
+
+class ProtocoleException extends Exception {
+  -code : String
+}
+class PosteIndisponibleException extends ProtocoleException
+class ArduinoMuetException extends ProtocoleException
+class SessionInconnueException extends ProtocoleException
+class CompteInconnuException extends ProtocoleException
+class MotDePasseIncorrectException extends ProtocoleException
+
+GameRoomDatabaseManager ..|> Authentificateur
+ClientHandler ..> Authentificateur : utilise
+GameRoomServer ..|> DiffuseurEvenements
+GameRoomServer --> "*" ClientHandler : crée 1 par client
+GameRoomServer --> "1" ArduinoLink : crée
+ClientHandler ..> SessionManager : utilise
+SessionManager ..> ArduinoLink : utilise
+ArduinoLink ..> SessionManager : signale TIME_UP, AGENT
+SessionManager ..> DiffuseurEvenements : diffuse EVT
+SessionManager ..> GameRoomDatabaseManager : utilise
+GameRoomDatabaseManager ..> Employe
+GameRoomDatabaseManager ..> Poste
+GameRoomDatabaseManager ..> Session
+@enduml

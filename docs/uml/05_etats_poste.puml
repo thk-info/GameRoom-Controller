@@ -1,0 +1,29 @@
+@startuml 05_etats_poste
+' Diagramme d'etats du poste (poste.etat) - dossier L2, Figure 5, partie 7.1
+title États d'un poste
+
+[*] --> HORS_LIGNE : POSTE_ADD
+
+HORS_LIGNE --> DISPONIBLE : AGENT LOCKED\n[aucune session]
+HORS_LIGNE --> OCCUPE : agent de retour, session EN_COURS\n(UNLOCK puis DONE)
+DISPONIBLE --> OCCUPE : DONE de UNLOCK (UC3)
+OCCUPE --> DISPONIBLE : DONE de LOCK ou de STOP
+OCCUPE --> A_VERIFIER : NACK E08 sur LOCK / STOP
+DISPONIBLE --> A_VERIFIER : NACK E08 sur UNLOCK
+DISPONIBLE --> A_VERIFIER : Arduino déconnecté ou redémarré,\nCONFIG refusée (E11)
+OCCUPE --> A_VERIFIER : Arduino déconnecté ou redémarré
+HORS_LIGNE --> A_VERIFIER : Arduino déconnecté ou redémarré
+DISPONIBLE --> HORS_LIGNE : AGENT_DOWN
+OCCUPE --> HORS_LIGNE : AGENT_DOWN
+A_VERIFIER --> HORS_LIGNE : AGENT_DOWN
+DISPONIBLE --> EN_MAINTENANCE : POSTE_MAINT ON\n[pas de session active]
+EN_MAINTENANCE --> A_VERIFIER : POSTE_MAINT OFF
+A_VERIFIER --> DISPONIBLE : AGENT LOCKED\n[aucune session EN_ATTENTE / EN_COURS]
+A_VERIFIER --> OCCUPE : START recalé (ACK)\net agent UNLOCKED
+
+note bottom of A_VERIFIER
+  Le retour du réseau ne suffit pas :
+  il faut les trois conditions de la règle de sortie.
+  La LED n'affiche pas cet état.
+end note
+@enduml

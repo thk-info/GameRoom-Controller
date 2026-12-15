@@ -1,0 +1,25 @@
+@startuml 01_contexte
+' Figure 1 - Diagramme de contexte statique (dossier L2, partie 2.1)
+' Chaque acteur est relie au systeme (classe unique) avec la multiplicite
+' des instances en relation avec lui au meme moment.
+' L'ecoulement du temps n'est pas un acteur : il est mesure par l'Arduino,
+' composant du systeme (voir le scenario systeme SC1).
+title Diagramme de contexte statique
+
+hide empty members
+hide circle
+
+class "Employé" as Employe <<acteur humain>>
+class "Gérant" as Gerant <<acteur humain>>
+class "Joueur" as Joueur <<acteur humain>>
+class "GameRoom Controller" as Systeme <<système>>
+
+note bottom of Systeme
+  Client Java Swing, Serveur métier Java,
+  Arduino, Agents Java, base de données MySQL
+end note
+
+Employe "0..*" -- "1" Systeme
+Gerant  "0..*" -- "1" Systeme
+Systeme "1" -- "0..*" Joueur
+@enduml

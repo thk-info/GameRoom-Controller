@@ -1,0 +1,28 @@
+@startuml 09_seq_arreter
+' Sequence : arreter une session (UC5) - dossier L2, Figure 9, partie 7.5
+title Arrêt anticipé de la session 42 sur le poste 03
+
+participant "Client Swing" as C
+participant "Serveur Java" as S
+database "MySQL" as M
+participant "Arduino" as A
+participant "Agent PC 03" as G
+
+C -> S : STOP#42
+S -> A : STOP#22#03#42
+A --> S : ACK#22 (décompte arrêté, même s'il était inconnu)
+A -> G : LOCK#03
+
+alt l'agent répond
+  G --> A : DONE#LOCK#03
+  A --> S : DONE#22 (blocage effectif)
+  S -> M : UPDATE TERMINEE, ARRET_MANUEL, poste DISPONIBLE
+  S --> C : OK#STOP#42
+  S -> C : EVT#END#03#42#ARRET_MANUEL
+else l'agent ne répond pas (2 s + une nouvelle tentative)
+  A --> S : NACK#22#E08
+  S -> M : UPDATE TERMINEE, ARRET_MANUEL, poste A_VERIFIER
+  S --> C : OK#STOP#42
+  S -> C : EVT#INCIDENT#E08#03
+end
+@enduml

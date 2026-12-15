@@ -1,0 +1,22 @@
+@startuml 06_etats_session
+' Diagramme d'etats de la session (session_jeu.statut) - dossier L2, Figure 6, partie 7.2
+title États d'une session
+
+[*] --> EN_ATTENTE : INSERT (transaction FOR UPDATE)
+EN_ATTENTE --> EN_COURS : ACK de START\n+ DONE de UNLOCK
+EN_ATTENTE --> ANNULEE : NACK, délai dépassé,\néchec de UNLOCK,\nredémarrage du serveur
+EN_COURS --> EN_COURS : EXTEND confirmé (prolongation)
+EN_COURS --> TERMINEE : TIME_UP traité\n[motif_fin = FIN_NORMALE]
+EN_COURS --> TERMINEE : STOP accepté\n[motif_fin = ARRET_MANUEL]
+TERMINEE --> [*]
+ANNULEE --> [*]
+
+note right of TERMINEE
+  motif_fin obligatoire (CHECK)
+  date_fin_reelle obligatoire
+end note
+note right of ANNULEE
+  motif_fin NULL
+  date_fin_reelle obligatoire
+end note
+@enduml

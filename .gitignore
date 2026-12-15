@@ -1,0 +1,35 @@
+# Fichiers de configuration réels (contiennent des mots de passe ou des adresses locales)
+config.properties
+agent.properties
+
+# Java : compilation
+*.class
+*.jar
+bin/
+out/
+build/
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.metadata/
+
+# Arduino
+*.hex
+*.elf
+build-*/
+
+# Systèmes
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers temporaires Office
+~$*
+*.tmp
+*.log

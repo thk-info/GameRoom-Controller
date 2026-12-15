@@ -1,0 +1,27 @@
+@startuml 08_seq_fin_temps
+' Sequence : fin automatique d'une session (scenario systeme SC1) - dossier L2, Figure 8, partie 7.4
+title SC1 - Alerte à 5 minutes puis fin du temps, poste 03, session 42
+
+participant "Client Swing" as C
+participant "Serveur Java" as S
+database "MySQL" as M
+participant "Arduino" as A
+participant "Agent PC 03" as G
+
+A -> S : STATUS#03#42#300
+S -> C : EVT#ALERT#03#300
+A -> G : ETAT#03#300
+note right of G : affiche l'alerte
+
+== 5 minutes plus tard, le décompte arrive à 0 ==
+
+A -> S : TIME_UP#03#42
+S --> A : OK#TIME_UP#03
+S -> A : LOCK#19#03
+A --> S : ACK#19
+A -> G : LOCK#03
+G --> A : DONE#LOCK#03
+A --> S : DONE#19
+S -> M : UPDATE TERMINEE, FIN_NORMALE, poste DISPONIBLE
+S -> C : EVT#END#03#42#FIN_NORMALE
+@enduml

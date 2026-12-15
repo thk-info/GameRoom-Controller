@@ -1,0 +1,21 @@
+@startuml 03_composants
+' Diagramme de composants - GameRoom Controller (dossier L2, Figure 3, partie 5.1)
+' La fleche part du composant qui ouvre la connexion TCP.
+' Aucune liaison directe entre le serveur et les agents.
+title Composants et liaisons
+
+component "Client Java Swing" as Client
+component "Serveur métier Java" as Serveur
+database "Serveur MySQL\n(base gameroom)" as MySQL
+component "Arduino UNO\n+ shield Ethernet\n(LED RGB, LCD 1602)" as Arduino
+component "Agent Java PC 01" as Agent1
+component "Agent Java PC 02" as Agent2
+component "Agent Java PC N" as AgentN
+
+Client --> Serveur : TCP 5000
+Serveur --> MySQL : JDBC 3306
+Arduino --> Serveur : TCP 5001\n(connexion permanente)
+Arduino --> Agent1 : TCP 6000\n(connexion courte)
+Arduino --> Agent2 : TCP 6000
+Arduino --> AgentN : TCP 6000
+@enduml

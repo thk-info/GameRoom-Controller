@@ -1,0 +1,12 @@
+# Exemple de configuration du Serveur métier Java.
+# Copier ce fichier en config.properties (non versionné) et adapter les valeurs.
+# Noms de clés proposés : ils seront fixés pendant le développement.
+
+port.clients=5000
+port.arduino=5001
+
+db.url=jdbc:mysql://127.0.0.1:3306/gameroom
+db.user=gameroom_app
+db.password=A_CHANGER
+
+# L'adresse IP autorisée pour l'Arduino n'est pas ici : elle est enregistrée dans la table controleur.

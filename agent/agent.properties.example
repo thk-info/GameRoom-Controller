@@ -1,0 +1,12 @@
+# Exemple de configuration de l'Agent Java (un fichier par poste de jeu).
+# Copier ce fichier en agent.properties et adapter les valeurs au poste.
+# Noms de clés proposés : ils seront fixés pendant le développement.
+
+# Numéro du poste, sur 2 chiffres, égal à id_poste dans la base
+poste=03
+
+# Port d'écoute de l'agent
+port=6000
+
+# Seule adresse IP autorisée à envoyer des commandes : celle de l'Arduino
+arduino.ip=192.168.1.50

@@ -1,0 +1,10 @@
+* text=auto
+*.java text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.puml text eol=lf
+*.ino text eol=lf
+*.properties text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

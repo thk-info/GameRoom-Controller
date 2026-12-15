@@ -1,0 +1,34 @@
+@startuml 07_seq_demarrer
+' Sequence : demarrer une session (UC3) - dossier L2, Figure 7, partie 7.3
+title Démarrer une session de 60 min sur le poste 03 (session 42)
+
+participant "Client Swing" as C
+participant "Serveur Java" as S
+database "MySQL" as M
+participant "Arduino" as A
+participant "Agent PC 03" as G
+
+C -> S : START#03#3600
+S -> M : SELECT ... FOR UPDATE, INSERT (EN_ATTENTE)
+S -> A : START#17#03#42#3600
+A --> S : ACK#17
+S -> A : UNLOCK#18#03#3600
+A --> S : ACK#18
+A -> G : UNLOCK#03#3600
+G --> A : DONE#UNLOCK#03
+A --> S : DONE#18
+S -> M : UPDATE EN_COURS, poste OCCUPE
+S --> C : OK#START#03#42
+
+loop toutes les 10 s
+  A -> S : STATUS#03#42#3590
+  S -> C : EVT#TIME#03#3590
+  A -> G : ETAT#03#3590
+  G --> A : ETAT#03#UNLOCKED
+end
+
+note over S, A
+  Si NACK#18#E08 : session ANNULEE, poste A_VERIFIER,
+  ERR#START#E08 au client, puis STOP#20#03#42.
+end note
+@enduml

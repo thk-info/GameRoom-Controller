@@ -1,0 +1,45 @@
+@startuml 02_cas_utilisation
+' Figure 2 - Diagramme de cas d'utilisation (dossier L2, partie 2.2)
+' La fin automatique d'une session n'est pas un cas d'utilisation :
+' elle est decrite par le scenario systeme SC1 (partie 3.6).
+title Cas d'utilisation de GameRoom Controller
+left to right direction
+
+actor "Employé" as Employe
+actor "Gérant" as Gerant
+actor "Joueur" as Joueur
+
+Gerant -|> Employe
+
+rectangle "Système GameRoom Controller" {
+  usecase "UC1 S'authentifier" as UC1
+  usecase "UC2 Consulter l'état des postes" as UC2
+  usecase "UC3 Démarrer une session" as UC3
+  usecase "UC4 Prolonger une session" as UC4
+  usecase "UC5 Arrêter une session" as UC5
+  usecase "UC6 Consulter son historique" as UC6
+  usecase "UC7 Consulter tout l'historique\n(sessions et événements)" as UC7
+  usecase "UC8 Gérer les employés\n(ajouter, désactiver)" as UC8
+  usecase "UC9 Gérer les postes\n(ajouter, maintenance)" as UC9
+  usecase "UC10 Voir son temps et l'alerte" as UC10
+}
+
+Employe --> UC2
+Employe --> UC3
+Employe --> UC4
+Employe --> UC5
+Employe --> UC6
+Gerant --> UC7
+Gerant --> UC8
+Gerant --> UC9
+Joueur --> UC10
+
+UC2 ..> UC1 : <<include>>
+UC3 ..> UC1 : <<include>>
+UC4 ..> UC1 : <<include>>
+UC5 ..> UC1 : <<include>>
+UC6 ..> UC1 : <<include>>
+UC7 ..> UC1 : <<include>>
+UC8 ..> UC1 : <<include>>
+UC9 ..> UC1 : <<include>>
+@enduml

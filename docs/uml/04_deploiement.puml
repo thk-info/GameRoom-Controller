@@ -1,0 +1,31 @@
+@startuml 04_deploiement
+' Diagramme de deploiement - GameRoom Controller (dossier L2, Figure 4, partie 5.7)
+' Adresses IP donnees a titre d'exemple.
+title Déploiement
+
+node "PC d'accueil\n192.168.1.20" as Accueil {
+  artifact "client.jar\n(Client Swing)" as ClientJar
+}
+
+node "PC serveur\n192.168.1.10" as PcServeur {
+  artifact "serveur.jar\n(écoute 5000 et 5001)" as ServeurJar
+  database "MySQL 8\nbase gameroom (3306)" as Base
+}
+
+node "Arduino UNO + shield Ethernet\n192.168.1.50" as Arduino <<device>> {
+  artifact "gameroom.ino\n(programme C)" as Sketch
+}
+
+node "PC de jeu (x N)\n192.168.1.11 à .13" as PcJeu {
+  artifact "agent.jar\n(écoute 6000)" as AgentJar
+  artifact "agent.properties" as AgentConf
+}
+
+node "Switch Ethernet" as Switch <<device>>
+
+Accueil -- Switch : RJ45
+PcServeur -- Switch : RJ45
+Arduino -- Switch : RJ45
+PcJeu -- Switch : RJ45
+ServeurJar ..> Base : JDBC (local)
+@enduml
